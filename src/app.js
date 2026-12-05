@@ -13,7 +13,7 @@ async function readJson(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
-export function buildApp() {
+export function buildApp({ now = () => new Date() } = {}) {
   return createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost');
@@ -25,7 +25,7 @@ export function buildApp() {
       }
       if (req.method === 'POST' && url.pathname === '/orders') {
         const body = await readJson(req);
-        return send(res, 201, createOrder(body.items));
+        return send(res, 201, createOrder(body.items, now()));
       }
       const match = url.pathname.match(/^\/orders\/([\w-]+)$/);
       if (req.method === 'GET' && match) {

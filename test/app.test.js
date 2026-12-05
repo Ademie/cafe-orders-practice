@@ -6,7 +6,7 @@ let server;
 let base;
 
 before(async () => {
-  server = buildApp();
+  server = buildApp({ now: () => new Date('2026-11-16T12:00:00Z') });
   await new Promise((resolve) => server.listen(0, resolve));
   base = `http://localhost:${server.address().port}`;
 });
