@@ -1,0 +1,17 @@
+{
+  "name": "cafe-orders-api",
+  "version": "1.4.0",
+  "description": "Pickup orders API for the café's ordering page.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.spec.js",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.0.0",
+    "globals": "^16.0.0"
+  }
+}
